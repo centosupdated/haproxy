@@ -26,7 +26,7 @@ diff --git a/doc/configuration.txt b/doc/configuration.txt
 index 6714afb..e131e99 100644
 --- a/doc/configuration.txt
 +++ b/doc/configuration.txt
-@@ -8637,6 +8637,19 @@ strict-sni
+@@ -8652,6 +8652,19 @@ strict-sni
    a certificate. The default certificate is not used.
    See the "crt" option for more information.
  
