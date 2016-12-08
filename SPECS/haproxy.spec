@@ -8,7 +8,7 @@
 
 Name:           haproxy
 Version:        1.5.18
-Release:        3%{?dist}
+Release:        3%{?dist}.1
 Summary:        TCP/HTTP proxy and load balancer for high availability environments
 
 Group:          System Environment/Daemons
@@ -25,6 +25,7 @@ Source5:        halog.1
 Patch0:         halog-unused-variables.patch
 Patch1:         iprange-return-type.patch
 Patch2:         haproxy-tcp-user-timeout.patch
+Patch3:         haproxy-systemd-wrapper-exit-code.patch
 
 BuildRequires:  pcre-devel
 BuildRequires:  zlib-devel
@@ -55,6 +56,7 @@ availability environments. Indeed, it can:
 %patch0 -p0
 %patch1 -p0
 %patch2 -p1
+%patch3 -p1
 
 %build
 regparm_opts=
@@ -140,6 +142,9 @@ exit 0
 %attr(-,%{haproxy_user},%{haproxy_group}) %dir %{haproxy_home}
 
 %changelog
+* Fri Nov 18 2016 Ryan O'Hara <rohara@redhat.com> - 1.5.18-3.1
+- Return correct exit codes from systemd-wrapper (#1396219)
+
 * Tue Jun 21 2016 Ryan O'Hara <rohara@redhat.com> - 1.5.18-3
 - Fix TCP user timeout patch for 1.5.18 release
 
