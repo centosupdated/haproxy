@@ -7,8 +7,8 @@
 %global _hardened_build 1
 
 Name:           haproxy
-Version:        2.2.2
-Release:        1%{?dist}
+Version:        2.2.3
+Release:        2%{?dist}
 Summary:        HAProxy reverse proxy for high availability environments
 
 License:        GPLv2+
@@ -20,6 +20,8 @@ Source2:        %{name}.cfg
 Source3:        %{name}.logrotate
 Source4:        %{name}.sysconfig
 Source5:        halog.1
+
+Patch0:		0001-BUILD-threads-workaround-for-late-loading-of-libgcc_s.patch
 
 BuildRequires:  gcc
 BuildRequires:  lua-devel
@@ -48,6 +50,7 @@ availability environments. Indeed, it can:
 
 %prep
 %setup -q
+%patch0 -p1
 
 %build
 regparm_opts=
@@ -132,6 +135,12 @@ exit 0
 %{_mandir}/man1/*
 
 %changelog
+* Thu Sep 16 2020 Ryan O'Hara <rohara@redhat.com> - 2.2.3-2
+- Fix build for late loading of libgcc_s
+
+* Mon Sep 14 2020 Ryan O'Hara <rohara@redhat.com> - 2.2.3-1
+- Update to 2.2.3 (#1876932)
+    
 * Fri Jul 31 2020 Ryan O'Hara <rohara@redhat.com> - 2.2.2-1
 - Update to 2.2.2 (#1862400)
 
