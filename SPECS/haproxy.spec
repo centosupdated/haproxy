@@ -8,7 +8,7 @@
 
 Name:           haproxy
 Version:        1.8.23
-Release:        3%{?dist}
+Release:        5%{?dist}
 Summary:        HAProxy reverse proxy for high availability environments
 
 Group:          System Environment/Daemons
@@ -140,6 +140,12 @@ exit 0
 %{_mandir}/man1/*
 
 %changelog
+* Thu Jun 18 2020 Ryan O'Hara <rohara@redhat.com> - 1.8.23-5
+- Use OPTIONS from systemd EnvironmentFile (#1845611)
+
+* Wed Jun 17 2020 Ryan O'Hara <rohara@redhat.com> - 1.8.23-4
+- Wait for network to be online before starting (#1756714)
+
 * Wed Apr 01 2020 Ryan O'Hara <rohara@redhat.com> - 1.8.23-3
 - Fix hapack zero byte input causing overwrite (CVE-2020-11100, #1819519)
 
