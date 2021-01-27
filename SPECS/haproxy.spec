@@ -7,8 +7,8 @@
 %global _hardened_build 1
 
 Name:           haproxy
-Version:        1.8.23
-Release:        5%{?dist}
+Version:        1.8.27
+Release:        2%{?dist}
 Summary:        HAProxy reverse proxy for high availability environments
 
 Group:          System Environment/Daemons
@@ -22,8 +22,7 @@ Source3:        %{name}.logrotate
 Source4:        %{name}.sysconfig
 Source5:        halog.1
 
-Patch0:		bz1664533-fix-handling-priority-flag-HTTP2-decoder.patch
-Patch1:		bz1819519-fix-handling-hpack-zero-bytes-overwrite.patch
+Patch0:		rhbz1838319-mworker-fix-again-copy_argv.patch
 
 BuildRequires:  lua-devel
 BuildRequires:  pcre-devel
@@ -54,7 +53,6 @@ availability environments. Indeed, it can:
 %prep
 %setup -q
 %patch0 -p1
-%patch1 -p1
 
 %build
 regparm_opts=
@@ -140,6 +138,12 @@ exit 0
 %{_mandir}/man1/*
 
 %changelog
+* Thu Dec 17 2020 Ryan O'Hara <rohara@redhat.com> - 1.8.27-2
+- Fix copy_argv for arguments that begin with hypen (#1838319)
+
+* Thu Dec 10 2020 Ryan O'Hara <rohara@redhat.com> - 1.8.27-1
+- Update to 1.8.27 (#1905663, #1838319)
+
 * Thu Jun 18 2020 Ryan O'Hara <rohara@redhat.com> - 1.8.23-5
 - Use OPTIONS from systemd EnvironmentFile (#1845611)
 
