@@ -8,7 +8,7 @@
 
 Name:           haproxy
 Version:        1.5.18
-Release:        9%{?dist}
+Release:        9%{?dist}.1
 Summary:        TCP/HTTP proxy and load balancer for high availability environments
 
 Group:          System Environment/Daemons
@@ -27,6 +27,7 @@ Patch1:         iprange-return-type.patch
 Patch2:         haproxy-tcp-user-timeout.patch
 Patch3:         haproxy-systemd-wrapper-exit-code.patch
 Patch4:         haproxy-tcp-check-detect-down.patch
+Patch5:         haproxy-fix-check-flapping-servers.patch
 
 BuildRequires:  pcre-devel
 BuildRequires:  zlib-devel
@@ -59,6 +60,7 @@ availability environments. Indeed, it can:
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
+%patch5 -p1
 
 %build
 regparm_opts=
@@ -146,6 +148,9 @@ fi
 %attr(-,%{haproxy_user},%{haproxy_group}) %dir %{haproxy_home}
 
 %changelog
+* Wed May 12 2021 Ryan O'Hara <rohara@redhat.com> - 1.5.18-9.1
+- Fix health checks for flapping servers (#1947750)
+
 * Wed Feb 27 2019 Ryan O'Hara <rohara@redhat.com> - 1.5.18-9
 - Detect down servers with mutliple tcp-check connect rules (#1677420)
 
