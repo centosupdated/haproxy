@@ -8,7 +8,7 @@
 
 Name:           haproxy
 Version:        1.8.27
-Release:        2%{?dist}
+Release:        4%{?dist}
 Summary:        HAProxy reverse proxy for high availability environments
 
 Group:          System Environment/Daemons
@@ -23,6 +23,7 @@ Source4:        %{name}.sysconfig
 Source5:        halog.1
 
 Patch0:		rhbz1838319-mworker-fix-again-copy_argv.patch
+Patch1:		rhbz1941446-fix-short-http-responses.patch
 
 BuildRequires:  lua-devel
 BuildRequires:  pcre-devel
@@ -53,6 +54,7 @@ availability environments. Indeed, it can:
 %prep
 %setup -q
 %patch0 -p1
+%patch1 -p1
 
 %build
 regparm_opts=
@@ -138,6 +140,12 @@ exit 0
 %{_mandir}/man1/*
 
 %changelog
+* Tue Jan 18 2022 Ryan O'Hara <rohara@redhat.com> - 1.8.27-3
+- Apply patch (#1941446)
+
+* Fri Oct 15 2021 Ryan O'Hara <rohara@redhat.com> - 1.8.27-3
+- Fix short HTTP responses (#1941446)
+
 * Thu Dec 17 2020 Ryan O'Hara <rohara@redhat.com> - 1.8.27-2
 - Fix copy_argv for arguments that begin with hypen (#1838319)
 
