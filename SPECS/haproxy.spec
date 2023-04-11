@@ -8,7 +8,7 @@
 
 Name:           haproxy
 Version:        2.4.17
-Release:        3%{?dist}
+Release:        3%{?dist}.2
 Summary:        HAProxy reverse proxy for high availability environments
 
 License:        GPLv2+
@@ -20,6 +20,9 @@ Source2:        %{name}.cfg
 Source3:        %{name}.logrotate
 Source4:        %{name}.sysconfig
 Source5:        halog.1
+
+Patch0: bz2174172-refuse-response-end-stream-flag.patch
+Patch1: bz2174174-reject-empty-http-header-fields.patch
 
 BuildRequires:  gcc
 BuildRequires:  lua-devel
@@ -48,6 +51,8 @@ availability environments. Indeed, it can:
 
 %prep
 %setup -q
+%patch0 -p1
+%patch1 -p1
 
 %build
 regparm_opts=
@@ -133,6 +138,12 @@ exit 0
 %{_mandir}/man1/*
 
 %changelog
+* Thu Mar 02 2023 Ryan O'Hara <rohara@redhat.com> - 2.4.17-3.2
+- Reject empty http header field names (CVE-2023-25725, #2174174)
+
+* Thu Mar 02 2023 Ryan O'Hara <rohara@redhat.com> - 2.4.17-3.1
+- Refuse interim responses with end-stream flag set (CVE-2023-0056, #2174172)
+
 * Mon Jul 25 2022 Ryan O'Hara <rohara@redhat.com> - 2.4.17-3
 - Fix changelog and rebuild
 
